@@ -29,10 +29,10 @@ export type Project = {
 
 export const profile = {
   name: "Rachit Jain",
-  role: "AI Engineer | GenAI • RAG • Agentic AI • AWS",
+  role: "AI Engineer @ AIDENAI | GenAI • RAG • Agentic AI • AWS",
   tagline:
     "I build practical AI systems using LLMs, RAG, and cloud infrastructure, while exploring agentic architectures and LLM internals.",
-  education: "B.Tech Computer Science & Engineering (Data Science), NMIMS Hyderabad · Fresher",
+  education: "B.Tech Computer Science & Engineering (Data Science), NMIMS Hyderabad · 2026",
   certification:
     "AWS Certified Cloud Practitioner • 2026 • AWS Academy Cloud Architecting • 2026 • AWS Academy GenAI Foundations • 2026",
   email: "rachitshaileshjain@gmail.com",
@@ -70,8 +70,8 @@ export const journey = [
   },
   {
     year: "2026",
-    title: "B.Tech CSDS Graduate · Ready to work",
-    body: "Building AI-powered products and pursuing AI/ML engineering opportunities.",
+    title: "B.Tech CSDS Graduate · AI Engineer @ AIDENAI",
+    body: "Graduated from NMIMS Hyderabad and joined AIDENAI in September 2026 as an AI Engineer.",
   },
 ];
 
@@ -596,6 +596,15 @@ export const publications = [
 ];
 
 export const experience = [
+  {
+    role: "AI Engineer",
+    org: "AIDENAI",
+    period: "Sep 2026 – Present",
+    points: [
+      "Joined on September 10, 2026 as an AI Engineer building practical GenAI, LLM, and agentic AI systems.",
+      "Completed OpenAI Partner Network certifications across Foundational Knowledge, Consultative Solutions Practitioner, and Technical Practitioner.",
+    ],
+  },
   {
     role: "Software Engineer Intern",
     org: "NextGen Services",

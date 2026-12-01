@@ -43,6 +43,10 @@ export const Route = createFileRoute("/")({
           "@type": "Person",
           name: profile.name,
           jobTitle: "AI Engineer",
+          worksFor: {
+            "@type": "Organization",
+            name: "AIDENAI",
+          },
           alumniOf: "NMIMS Hyderabad",
           knowsAbout: ["Retrieval Augmented Generation", "Multi-Agent Systems", "AWS Bedrock"],
           image: "/newprofilephoto.jpeg",
