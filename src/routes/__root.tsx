@@ -78,21 +78,46 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "AI Engineer — Multi-Agent Systems & Production RAG." },
       { name: "author", content: "Rachit Jain" },
       { property: "og:title", content: "Rachit Jain — AI Engineer" },
-      { property: "og:description", content: "AI Engineer — Multi-Agent Systems & Production RAG." },
+      {
+        property: "og:description",
+        content: "AI Engineer — Multi-Agent Systems & Production RAG.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Rachit Jain — AI Engineer" },
-      { name: "twitter:description", content: "AI Engineer — Multi-Agent Systems & Production RAG." },
+      {
+        name: "twitter:description",
+        content: "AI Engineer — Multi-Agent Systems & Production RAG.",
+      },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", type: "image/png", sizes: "16x16", href: "/icons8-portfolio-color-hand-drawn-16.png" },
-      { rel: "icon", type: "image/png", sizes: "32x32", href: "/icons8-portfolio-color-hand-drawn-32.png" },
-      { rel: "icon", type: "image/png", sizes: "96x96", href: "/icons8-portfolio-color-hand-drawn-96.png" },
-      { rel: "apple-touch-icon", sizes: "96x96", href: "/icons8-portfolio-color-hand-drawn-96.png" },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "16x16",
+        href: "/icons8-portfolio-color-hand-drawn-16.png",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "32x32",
+        href: "/icons8-portfolio-color-hand-drawn-32.png",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "96x96",
+        href: "/icons8-portfolio-color-hand-drawn-96.png",
+      },
+      {
+        rel: "apple-touch-icon",
+        sizes: "96x96",
+        href: "/icons8-portfolio-color-hand-drawn-96.png",
+      },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

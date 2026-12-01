@@ -56,10 +56,7 @@ function Lightbox({
     () => setCurrent((c) => (c - 1 + images.length) % images.length),
     [images.length],
   );
-  const next = useCallback(
-    () => setCurrent((c) => (c + 1) % images.length),
-    [images.length],
-  );
+  const next = useCallback(() => setCurrent((c) => (c + 1) % images.length), [images.length]);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -82,7 +79,9 @@ function Lightbox({
     <div
       ref={overlayRef}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm"
-      onClick={(e) => { if (e.target === overlayRef.current) onClose(); }}
+      onClick={(e) => {
+        if (e.target === overlayRef.current) onClose();
+      }}
       role="dialog"
       aria-modal="true"
       aria-label="Image viewer"
@@ -215,7 +214,13 @@ function DiagramImage({
       onClick={onClick}
       role={isClickable ? "button" : undefined}
       tabIndex={isClickable ? 0 : undefined}
-      onKeyDown={isClickable ? (e) => { if (e.key === "Enter" || e.key === " ") onClick?.(); } : undefined}
+      onKeyDown={
+        isClickable
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") onClick?.();
+            }
+          : undefined
+      }
       aria-label={isClickable ? `Expand: ${alt}` : undefined}
     >
       <div className="relative overflow-hidden">
@@ -256,7 +261,13 @@ function PortraitDiagram({
       onClick={onClick}
       role={isClickable ? "button" : undefined}
       tabIndex={isClickable ? 0 : undefined}
-      onKeyDown={isClickable ? (e) => { if (e.key === "Enter" || e.key === " ") onClick?.(); } : undefined}
+      onKeyDown={
+        isClickable
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") onClick?.();
+            }
+          : undefined
+      }
       aria-label={isClickable ? `Expand: ${alt}` : undefined}
     >
       <div className="relative overflow-hidden">
@@ -303,7 +314,9 @@ function UIImage({
       onClick={onClick}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onClick(); }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") onClick();
+      }}
       aria-label={`Expand: ${alt}`}
     >
       <div className="relative overflow-hidden">
@@ -336,12 +349,14 @@ const CA_UI_IMAGES: LightboxImage[] = [
   {
     src: "/projects/campus-assistant/context_collision_mono.png",
     alt: "Context collision in monolithic RAG",
-    caption: "Context collision — a single index surfaces conflicting STME and SOL policies simultaneously",
+    caption:
+      "Context collision — a single index surfaces conflicting STME and SOL policies simultaneously",
   },
   {
     src: "/projects/campus-assistant/architecture flow.png",
     alt: "Campus Assistant system architecture",
-    caption: "Fig. 1 — System architecture: query → Flask API → domain router → school-specific FAISS index → Mixtral-8x7b on Amazon Bedrock → cited response",
+    caption:
+      "Fig. 1 — System architecture: query → Flask API → domain router → school-specific FAISS index → Mixtral-8x7b on Amazon Bedrock → cited response",
   },
   {
     src: "/projects/campus-assistant/knowledgebase_interface.png",
@@ -371,7 +386,8 @@ const CA_UI_IMAGES: LightboxImage[] = [
   {
     src: "/projects/campus-assistant/user_conversational_flow.png",
     alt: "User conversational flow diagram",
-    caption: "Fig. 3 — Conversational flow: input → language detection → routing → retrieval → grounding check → cited response",
+    caption:
+      "Fig. 3 — Conversational flow: input → language detection → routing → retrieval → grounding check → cited response",
   },
   {
     src: "/projects/campus-assistant/user_chat_interface.png",
@@ -415,7 +431,8 @@ function CampusAssistantCaseStudy() {
         <section className="py-8 sm:py-10">
           <SectionHeading eyebrow="01 · Demo Video" title="Full end-to-end walkthrough." />
           <p className="mb-6 text-sm leading-7 text-muted-foreground sm:text-base">
-            Watch the system in action: school selection, a multilingual query, routing decision, retrieval from school-specific FAISS shards, and cited responses rendered in real-time.
+            Watch the system in action: school selection, a multilingual query, routing decision,
+            retrieval from school-specific FAISS shards, and cited responses rendered in real-time.
           </p>
           <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-lg">
             <video
@@ -446,21 +463,22 @@ function CampusAssistantCaseStudy() {
           <div className="space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
             <p>
               NMIMS Hyderabad runs four distinct schools — Engineering (STME), Law (SOL), Commerce
-              (SCOM), and Pharmacy — each with its own policies, fee structures, and attendance rules.
-              Students routinely asked the same policy questions but received inconsistent answers because
-              no single machine-readable source of truth existed.
+              (SCOM), and Pharmacy — each with its own policies, fee structures, and attendance
+              rules. Students routinely asked the same policy questions but received inconsistent
+              answers because no single machine-readable source of truth existed.
             </p>
             <p>
-              The student body communicates in English, Hindi, and Telugu. Generic LLMs deployed without
-              grounding would confidently hallucinate policy numbers — stating the wrong attendance
-              threshold or the wrong grade boundary — because they had no access to the actual
-              institutional documents.
+              The student body communicates in English, Hindi, and Telugu. Generic LLMs deployed
+              without grounding would confidently hallucinate policy numbers — stating the wrong
+              attendance threshold or the wrong grade boundary — because they had no access to the
+              actual institutional documents.
             </p>
             <p>
               The specific failure mode that motivated the federated design was{" "}
-              <strong className="text-foreground">context collision</strong>: when STME's 75% attendance
-              rule and SOL's 80% rule both appeared in the same monolithic retrieval context, the model had
-              no principled way to choose the correct one. It would hedge, average, or pick wrong.
+              <strong className="text-foreground">context collision</strong>: when STME's 75%
+              attendance rule and SOL's 80% rule both appeared in the same monolithic retrieval
+              context, the model had no principled way to choose the correct one. It would hedge,
+              average, or pick wrong.
             </p>
           </div>
 
@@ -500,12 +518,11 @@ function CampusAssistantCaseStudy() {
           />
           <div className="space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
             <p>
-              The solution is a{" "}
-              <strong className="text-foreground">Federated RAG (F-RAG)</strong> architecture: each
-              school owns an isolated FAISS index. A{" "}
-              <strong className="text-foreground">Context-Aware Domain Router</strong> classifies every
-              incoming query before retrieval — SOL questions only ever hit the SOL index, eliminating
-              context collision by design.
+              The solution is a <strong className="text-foreground">Federated RAG (F-RAG)</strong>{" "}
+              architecture: each school owns an isolated FAISS index. A{" "}
+              <strong className="text-foreground">Context-Aware Domain Router</strong> classifies
+              every incoming query before retrieval — SOL questions only ever hit the SOL index,
+              eliminating context collision by design.
             </p>
           </div>
 
@@ -521,16 +538,17 @@ function CampusAssistantCaseStudy() {
             <p>
               Documents are ingested via a pipeline combining{" "}
               <strong className="text-foreground">Amazon Textract</strong> for layout-aware PDF
-              parsing and <strong className="text-foreground">LangChain document loaders</strong> for
-              structured formats. Every chunk is embedded with{" "}
-              <strong className="text-foreground">Amazon Bedrock Titan Embeddings</strong> and stored in
-              the school's FAISS index on <strong className="text-foreground">Amazon S3</strong>.
+              parsing and <strong className="text-foreground">LangChain document loaders</strong>{" "}
+              for structured formats. Every chunk is embedded with{" "}
+              <strong className="text-foreground">Amazon Bedrock Titan Embeddings</strong> and
+              stored in the school's FAISS index on{" "}
+              <strong className="text-foreground">Amazon S3</strong>.
             </p>
             <p>
               At inference time the router applies keyword + semantic classification, routing to the
-              correct shard.{" "}
-              <strong className="text-foreground">Mixtral-8x7b-instruct-v0:1</strong> on Amazon Bedrock
-              receives only top-k chunks from that shard — dramatically reducing context window noise.
+              correct shard. <strong className="text-foreground">Mixtral-8x7b-instruct-v0:1</strong>{" "}
+              on Amazon Bedrock receives only top-k chunks from that shard — dramatically reducing
+              context window noise.
             </p>
           </div>
         </section>
@@ -584,8 +602,8 @@ function CampusAssistantCaseStudy() {
             non-English input via the{" "}
             <strong className="text-foreground">Google Translation API</strong> before embedding,
             ensuring recall doesn't collapse on mixed-language input. A{" "}
-            <strong className="text-foreground">Whisper STT</strong> front-end enables voice queries —
-            particularly useful on mobile.
+            <strong className="text-foreground">Whisper STT</strong> front-end enables voice queries
+            — particularly useful on mobile.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-3">
@@ -616,14 +634,11 @@ function CampusAssistantCaseStudy() {
       {/* 05 User Experience */}
       <Reveal>
         <section className="py-10">
-          <SectionHeading
-            eyebrow="05 · User Experience"
-            title="From query to grounded answer."
-          />
+          <SectionHeading eyebrow="05 · User Experience" title="From query to grounded answer." />
           <p className="mb-6 text-sm leading-7 text-muted-foreground sm:text-base">
             The system displays the source document and section alongside every answer — a
-            transparency mechanism that lets students verify policy claims directly. The conversational
-            flow below shows the full path from input to cited response.
+            transparency mechanism that lets students verify policy claims directly. The
+            conversational flow below shows the full path from input to cited response.
           </p>
 
           <DiagramImage
@@ -663,8 +678,8 @@ function CampusAssistantCaseStudy() {
           <div className="space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
             <p>
               The router combines keyword signals (school names, department codes, module IDs) with
-              lightweight semantic classification to assign each query to one of four school shards —
-              or a global shard for cross-department queries like campus events.
+              lightweight semantic classification to assign each query to one of four school shards
+              — or a global shard for cross-department queries like campus events.
             </p>
             <p>
               The router also flags <em>policy-sensitive</em> queries. These trigger an additional
@@ -695,18 +710,17 @@ function CampusAssistantCaseStudy() {
           />
           <div className="space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
             <p>
-              The evaluation was designed to expose context collision. A 60-question test set targeted
-              policy areas where STME and SOL conflict: STME requires 75% attendance / 50% passing grade;
-              SOL requires 80% attendance / 40% passing grade. Each question was graded for both schools
-              — 120 total answer judgements.
+              The evaluation was designed to expose context collision. A 60-question test set
+              targeted policy areas where STME and SOL conflict: STME requires 75% attendance / 50%
+              passing grade; SOL requires 80% attendance / 40% passing grade. Each question was
+              graded for both schools — 120 total answer judgements.
             </p>
             <p>
-              Three metrics tracked:{" "}
-              <strong className="text-foreground">Response Accuracy</strong> (factually correct?),{" "}
-              <strong className="text-foreground">Contextual Relevance</strong> (answers the question?),
-              and{" "}
-              <strong className="text-foreground">Hallucination Rate</strong> (asserts something not in
-              retrieved docs?).
+              Three metrics tracked: <strong className="text-foreground">Response Accuracy</strong>{" "}
+              (factually correct?),{" "}
+              <strong className="text-foreground">Contextual Relevance</strong> (answers the
+              question?), and <strong className="text-foreground">Hallucination Rate</strong>{" "}
+              (asserts something not in retrieved docs?).
             </p>
           </div>
 
@@ -742,7 +756,7 @@ function CampusAssistantCaseStudy() {
 function GenericCaseStudy({ project }: { project: Project }) {
   // Build lightbox pool: architecture + all screenshots
   const lightboxImages: LightboxImage[] = [];
-  
+
   // Add architecture image first if available
   if (project.architectureImage) {
     lightboxImages.push({
@@ -751,7 +765,7 @@ function GenericCaseStudy({ project }: { project: Project }) {
       caption: `System architecture — ${project.name}`,
     });
   }
-  
+
   // Add all screenshots
   if (project.screenshots) {
     project.screenshots.forEach((s) => {
@@ -762,7 +776,7 @@ function GenericCaseStudy({ project }: { project: Project }) {
       });
     });
   }
-  
+
   const { open, node } = useLightbox(lightboxImages);
   const idx = (src: string) => lightboxImages.findIndex((i) => i.src === src);
 
@@ -888,7 +902,6 @@ function CaseStudy() {
       <SiteHeader />
 
       <article className="mx-auto max-w-3xl px-5 pb-16 pt-12 sm:px-6 sm:pt-16">
-
         {/* Header */}
         <Reveal>
           <Link
@@ -911,7 +924,9 @@ function CaseStudy() {
             <p className="mt-2 font-mono text-sm text-muted-foreground">{project.tagline}</p>
 
             <div className="mt-5 flex flex-wrap gap-1.5">
-              {project.stack.map((t: string) => <Tag key={t}>{t}</Tag>)}
+              {project.stack.map((t: string) => (
+                <Tag key={t}>{t}</Tag>
+              ))}
             </div>
 
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -974,7 +989,6 @@ function CaseStudy() {
             </a>
           </div>
         </Reveal>
-
       </article>
 
       <SiteFooter />
@@ -984,23 +998,87 @@ function CaseStudy() {
 /* ── Campus2Career Case Study ─────────────────────────────────────── */
 
 const C2C_LIGHTBOX_IMAGES: LightboxImage[] = [
-  { src: "/projects/campus2career/systemarch.png", alt: "Campus2Career architecture", caption: "System architecture — hybrid retrieval with multi-model LLM fallback" },
-  { src: "/projects/campus2career/campus2career_intro.png", alt: "Campus2Career intro", caption: "Welcome screen — introduction to AI career assistant" },
-  { src: "/projects/campus2career/studentportal.png", alt: "Student dashboard", caption: "Student dashboard — placement readiness overview and progress tracking" },
-  { src: "/projects/campus2career/ai_career_advisor.png", alt: "AI Career Advisor", caption: "AI career advisor chat interface — ask anything about placements, resume, or interviews" },
-  { src: "/projects/campus2career/career roadmap.png", alt: "Career roadmap", caption: "4-year career roadmap with milestone tracking and skill gap recommendations" },
-  { src: "/projects/campus2career/4year roadmap.png", alt: "4-year roadmap", caption: "Interactive 4-year roadmap showing semester-wise preparation plan" },
-  { src: "/projects/campus2career/batch analytics.png", alt: "Batch analytics", caption: "Batch analytics — placement trends, top hiring companies, and average packages" },
-  { src: "/projects/campus2career/student_onboarding_flow.png", alt: "Student onboarding", caption: "Student onboarding flow — profile setup and career preference collection" },
-  { src: "/projects/campus2career/resume analyis.png", alt: "Resume analysis", caption: "Resume analysis with ATS scoring and skill gap identification" },
-  { src: "/projects/campus2career/interview.png", alt: "Interview prep", caption: "Interview preparation module — common questions and best practices" },
-  { src: "/projects/campus2career/mock interview.png", alt: "Mock interview", caption: "Mock interview session with AI interviewer feedback" },
-  { src: "/projects/campus2career/code console.png", alt: "Code console", caption: "Technical coding practice interface with real-time evaluation" },
-  { src: "/projects/campus2career/readiness_Score.png", alt: "Readiness score", caption: "Placement readiness score breakdown — resume, technical, and soft skills" },
-  { src: "/projects/campus2career/program chair dashboard.png", alt: "Program chair dashboard", caption: "Program chair dashboard — student performance tracking and intervention alerts" },
-  { src: "/projects/campus2career/student registration.png", alt: "Student registration", caption: "Student registration and profile creation flow" },
-  { src: "/projects/campus2career/database_entity_diagram.png", alt: "Database schema", caption: "Database schema — student profiles, modules, placements, and interactions" },
-  { src: "/projects/campus2career/Screenshot 2026-04-30 121046.png", alt: "Search interface", caption: "Search interface — find placement questions, company patterns, and preparation tips" },
+  {
+    src: "/projects/campus2career/systemarch.png",
+    alt: "Campus2Career architecture",
+    caption: "System architecture — hybrid retrieval with multi-model LLM fallback",
+  },
+  {
+    src: "/projects/campus2career/campus2career_intro.png",
+    alt: "Campus2Career intro",
+    caption: "Welcome screen — introduction to AI career assistant",
+  },
+  {
+    src: "/projects/campus2career/studentportal.png",
+    alt: "Student dashboard",
+    caption: "Student dashboard — placement readiness overview and progress tracking",
+  },
+  {
+    src: "/projects/campus2career/ai_career_advisor.png",
+    alt: "AI Career Advisor",
+    caption:
+      "AI career advisor chat interface — ask anything about placements, resume, or interviews",
+  },
+  {
+    src: "/projects/campus2career/career roadmap.png",
+    alt: "Career roadmap",
+    caption: "4-year career roadmap with milestone tracking and skill gap recommendations",
+  },
+  {
+    src: "/projects/campus2career/4year roadmap.png",
+    alt: "4-year roadmap",
+    caption: "Interactive 4-year roadmap showing semester-wise preparation plan",
+  },
+  {
+    src: "/projects/campus2career/batch analytics.png",
+    alt: "Batch analytics",
+    caption: "Batch analytics — placement trends, top hiring companies, and average packages",
+  },
+  {
+    src: "/projects/campus2career/student_onboarding_flow.png",
+    alt: "Student onboarding",
+    caption: "Student onboarding flow — profile setup and career preference collection",
+  },
+  {
+    src: "/projects/campus2career/resume analyis.png",
+    alt: "Resume analysis",
+    caption: "Resume analysis with ATS scoring and skill gap identification",
+  },
+  {
+    src: "/projects/campus2career/interview.png",
+    alt: "Interview prep",
+    caption: "Interview preparation module — common questions and best practices",
+  },
+  {
+    src: "/projects/campus2career/mock interview.png",
+    alt: "Mock interview",
+    caption: "Mock interview session with AI interviewer feedback",
+  },
+  {
+    src: "/projects/campus2career/code console.png",
+    alt: "Code console",
+    caption: "Technical coding practice interface with real-time evaluation",
+  },
+  {
+    src: "/projects/campus2career/readiness_Score.png",
+    alt: "Readiness score",
+    caption: "Placement readiness score breakdown — resume, technical, and soft skills",
+  },
+  {
+    src: "/projects/campus2career/program chair dashboard.png",
+    alt: "Program chair dashboard",
+    caption: "Program chair dashboard — student performance tracking and intervention alerts",
+  },
+  {
+    src: "/projects/campus2career/student registration.png",
+    alt: "Student registration",
+    caption: "Student registration and profile creation flow",
+  },
+  {
+    src: "/projects/campus2career/database_entity_diagram.png",
+    alt: "Database schema",
+    caption: "Database schema — student profiles, modules, placements, and interactions",
+  },
 ];
 
 function Campus2CareerCaseStudy() {
@@ -1014,20 +1092,23 @@ function Campus2CareerCaseStudy() {
       {/* 01 Demo Video */}
       <Reveal>
         <section className="py-8 sm:py-10">
-          <SectionHeading eyebrow="01 · Demo Video" title="Full end-to-end walkthrough." />
+          <SectionHeading eyebrow="01 · Demo Video" title="Walkthrough coming soon." />
           <p className="mb-6 text-sm leading-7 text-muted-foreground sm:text-base">
-            Watch the complete student journey: onboarding, resume upload, 4-year roadmap generation, AI career advisor chat, mock interview practice, and batch analytics.
+            End-to-end student journey walkthrough covering onboarding, resume upload, 4-year
+            roadmap generation, AI career advisor chat, mock interview practice, and batch
+            analytics.
           </p>
-          <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-lg">
-            <video
-              controls
-              className="w-full"
-              aria-label="Campus2Career demo video"
-              poster="/projects/campus2career/campus2career_intro.png"
-            >
-              <source src="/projects/campus2career/demo.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
+          <div className="relative overflow-hidden rounded-lg border border-dashed border-border bg-surface">
+            <img
+              src="/projects/campus2career/campus2career_intro.png"
+              alt="Campus2Career overview"
+              className="aspect-video w-full object-cover opacity-35"
+            />
+            <div className="absolute inset-0 flex items-center justify-center bg-background/40 backdrop-blur-[1px]">
+              <p className="rounded-md border border-border bg-card/90 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                Demo video coming soon
+              </p>
+            </div>
           </div>
         </section>
       </Reveal>
@@ -1048,13 +1129,24 @@ function Campus2CareerCaseStudy() {
             Built as a Commercial-Ready University AI Placement Platform
           </h3>
           <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted-foreground">
-            Architected beyond a simple demo into a production-grade SaaS product designed for university-wide deployment. Featuring 28 modular features, role-based dashboards for students and university leadership, streaming multi-LLM failover, and institution-wide placement analytics.
+            Architected beyond a simple demo into a production-grade SaaS product designed for
+            university-wide deployment. Featuring 28 modular features, role-based dashboards for
+            students and university leadership, streaming multi-LLM failover, and institution-wide
+            placement analytics.
           </p>
           <div className="mt-4 flex flex-wrap gap-1.5 pt-3 border-t border-border/60">
-            <span className="rounded border border-border bg-surface px-2 py-1 font-mono text-[10px] text-foreground font-medium">Multi-Tenant Architecture</span>
-            <span className="rounded border border-border bg-surface px-2 py-1 font-mono text-[10px] text-foreground font-medium">Role-Based Leadership Dashboards</span>
-            <span className="rounded border border-border bg-surface px-2 py-1 font-mono text-[10px] text-foreground font-medium">28 Integrated Modules</span>
-            <span className="rounded border border-border bg-surface px-2 py-1 font-mono text-[10px] text-foreground font-medium">Production Database Schema</span>
+            <span className="rounded border border-border bg-surface px-2 py-1 font-mono text-[10px] text-foreground font-medium">
+              Multi-Tenant Architecture
+            </span>
+            <span className="rounded border border-border bg-surface px-2 py-1 font-mono text-[10px] text-foreground font-medium">
+              Role-Based Leadership Dashboards
+            </span>
+            <span className="rounded border border-border bg-surface px-2 py-1 font-mono text-[10px] text-foreground font-medium">
+              28 Integrated Modules
+            </span>
+            <span className="rounded border border-border bg-surface px-2 py-1 font-mono text-[10px] text-foreground font-medium">
+              Production Database Schema
+            </span>
           </div>
         </div>
       </Reveal>
@@ -1070,17 +1162,18 @@ function Campus2CareerCaseStudy() {
           />
           <div className="space-y-4 text-sm leading-7 text-muted-foreground">
             <p>
-              At NMIMS Hyderabad, students preparing for campus placements faced a fragmented landscape:
-              curriculum details buried in PDFs, placement patterns scattered across seniors' notes,
-              and no reliable way to ask questions at scale. Generic LLMs lacked access to NMIMS-specific
-              curriculum details, placement patterns, and industry requirements.
+              At NMIMS Hyderabad, students preparing for campus placements faced a fragmented
+              landscape: curriculum details buried in PDFs, placement patterns scattered across
+              seniors' notes, and no reliable way to ask questions at scale. Generic LLMs lacked
+              access to NMIMS-specific curriculum details, placement patterns, and industry
+              requirements.
             </p>
             <p>
               Students couldn't easily find answers to questions like: "What topics are covered in
-              Module 3 of Financial Management?" or "What's the typical HR round pattern for consulting
-              companies recruiting from NMIMS?" The lack of a centralized, searchable knowledge base
-              meant students wasted hours sifting through documents or relied on word-of-mouth that
-              often contained outdated information.
+              Module 3 of Financial Management?" or "What's the typical HR round pattern for
+              consulting companies recruiting from NMIMS?" The lack of a centralized, searchable
+              knowledge base meant students wasted hours sifting through documents or relied on
+              word-of-mouth that often contained outdated information.
             </p>
           </div>
 
@@ -1114,15 +1207,16 @@ function Campus2CareerCaseStudy() {
           <div className="space-y-4 text-sm leading-7 text-muted-foreground">
             <p>
               Campus2Career combines <strong className="text-foreground">hybrid retrieval</strong>
-              (BM25 + dense embeddings) with a <strong className="text-foreground">three-tier LLM
-              fallback chain</strong> to deliver reliable, accurate answers 24/7. The system uses
+              (BM25 + dense embeddings) with a{" "}
+              <strong className="text-foreground">three-tier LLM fallback chain</strong> to deliver
+              reliable, accurate answers 24/7. The system uses
               <strong className="text-foreground">Module-scoped retrieval</strong> to limit context
               to relevant courses and placement modules, ensuring precise answers without context
               pollution.
             </p>
             <p>
-              The LLM fallback chain ensures availability: if Claude 3.5 Sonnet is rate-limited,
-              the system automatically falls back to Llama 3 70B, then Mistral 7B. FastAPI streaming
+              The LLM fallback chain ensures availability: if Claude 3.5 Sonnet is rate-limited, the
+              system automatically falls back to Llama 3 70B, then Mistral 7B. FastAPI streaming
               responses provide typing indicators so students see responses flowing in real-time
               rather than waiting for the complete model output.
             </p>
@@ -1148,10 +1242,11 @@ function Campus2CareerCaseStudy() {
             title="Placement readiness overview and progress tracking."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
-            The student portal serves as the main dashboard where students see their overall placement
-            readiness score, 4-year roadmap progress, skill assessment results, and upcoming milestones.
-            It provides a centralized view of their placement preparation journey with visual progress
-            tracking and personalized recommendations based on their current status.
+            The student portal serves as the main dashboard where students see their overall
+            placement readiness score, 4-year roadmap progress, skill assessment results, and
+            upcoming milestones. It provides a centralized view of their placement preparation
+            journey with visual progress tracking and personalized recommendations based on their
+            current status.
           </p>
 
           <UIImage
@@ -1175,9 +1270,10 @@ function Campus2CareerCaseStudy() {
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
             The 4-year career roadmap provides personalized preparation plans based on the student's
-            current semester and career goals. Each semester has specific milestones: resume building,
-            skill development, mock interviews, company research, and placement practice. The roadmap
-            adapts as students progress, suggesting next steps and highlighting skill gaps.
+            current semester and career goals. Each semester has specific milestones: resume
+            building, skill development, mock interviews, company research, and placement practice.
+            The roadmap adapts as students progress, suggesting next steps and highlighting skill
+            gaps.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -1207,10 +1303,11 @@ function Campus2CareerCaseStudy() {
             title="ATS scoring and skill gap identification."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
-            The resume analysis module uploads resumes and generates an ATS (Applicant Tracking System)
-            score based on keyword matching with target job descriptions. The system extracts skills,
-            projects, and experience, then compares against the student's target roles to identify
-            gaps. Missing skills come with YouTube and Coursera learning resource links.
+            The resume analysis module uploads resumes and generates an ATS (Applicant Tracking
+            System) score based on keyword matching with target job descriptions. The system
+            extracts skills, projects, and experience, then compares against the student's target
+            roles to identify gaps. Missing skills come with YouTube and Coursera learning resource
+            links.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -1242,8 +1339,8 @@ function Campus2CareerCaseStudy() {
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
             The interview module provides both HR and technical interview preparation. Students can
             practice common questions, record their answers, and receive AI feedback on content,
-            structure, and delivery. The technical coding interface supports real-time evaluation
-            of coding problems with sample test cases.
+            structure, and delivery. The technical coding interface supports real-time evaluation of
+            coding problems with sample test cases.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -1276,8 +1373,8 @@ function Campus2CareerCaseStudy() {
             The program chair dashboard provides aggregate insights into student progress, placement
             trends, and intervention opportunities. Administrators can identify students who need
             additional support, track which companies are hiring, and monitor placement statistics
-            in real-time. The batch analytics module shows historical placement data, average packages,
-            and top hiring companies.
+            in real-time. The batch analytics module shows historical placement data, average
+            packages, and top hiring companies.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -1303,11 +1400,32 @@ function Campus2CareerCaseStudy() {
 /* ── FinnacleAI Case Study ────────────────────────────────────────── */
 
 const FA_LIGHTBOX_IMAGES: LightboxImage[] = [
-  { src: "/projects/finnacleai/fetchfinancle.png", alt: "FinnacleAI architecture", caption: "System architecture — yfinance + GNews APIs → FastAPI → Claude 3.5 Sonnet" },
-  { src: "/projects/finnacleai/homepage_stock selection.png", alt: "FinnacleAI homepage", caption: "Portfolio input page — enter tickers to generate personalized market intelligence" },
-  { src: "/projects/finnacleai/stock_info_json.png", alt: "Stock data extraction", caption: "Stock data extraction — real-time prices, historical performance, and key metrics" },
-  { src: "/projects/finnacleai/stock_insights.png", alt: "Stock insights", caption: "Portfolio analysis output — holdings breakdown, performance attribution, and market sentiment" },
-  { src: "/projects/finnacleai/rsi_analysis_and _stockbot.png", alt: "Technical indicators", caption: "Technical indicators — RSI, MACD, and moving averages for each holding" },
+  {
+    src: "/projects/finnacleai/fetchfinancle.png",
+    alt: "FinnacleAI architecture",
+    caption: "System architecture — yfinance + GNews APIs → FastAPI → Claude 3.5 Sonnet",
+  },
+  {
+    src: "/projects/finnacleai/homepage_stock selection.png",
+    alt: "FinnacleAI homepage",
+    caption: "Portfolio input page — enter tickers to generate personalized market intelligence",
+  },
+  {
+    src: "/projects/finnacleai/stock_info_json.png",
+    alt: "Stock data extraction",
+    caption: "Stock data extraction — real-time prices, historical performance, and key metrics",
+  },
+  {
+    src: "/projects/finnacleai/stock_insights.png",
+    alt: "Stock insights",
+    caption:
+      "Portfolio analysis output — holdings breakdown, performance attribution, and market sentiment",
+  },
+  {
+    src: "/projects/finnacleai/rsi_analysis_and _stockbot.png",
+    alt: "Technical indicators",
+    caption: "Technical indicators — RSI, MACD, and moving averages for each holding",
+  },
 ];
 
 function FinnacleAICaseStudy() {
@@ -1323,7 +1441,8 @@ function FinnacleAICaseStudy() {
         <section className="py-8 sm:py-10">
           <SectionHeading eyebrow="01 · Demo Video" title="Portfolio briefing walkthrough." />
           <p className="mb-6 text-sm leading-7 text-muted-foreground sm:text-base">
-            Watch how portfolio tickers are processed into grounded, personalized investment briefs with real-time price movements, news sentiment, and actionable recommendations.
+            Watch how portfolio tickers are processed into grounded, personalized investment briefs
+            with real-time price movements, news sentiment, and actionable recommendations.
           </p>
           <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-lg">
             <video
@@ -1351,10 +1470,10 @@ function FinnacleAICaseStudy() {
           <div className="space-y-4 text-sm leading-7 text-muted-foreground">
             <p>
               Retail investors face an overwhelming flood of market information from news outlets,
-              financial apps, and social media. Generic market summaries provide overwhelming information
-              without context for individual portfolios, leaving investors uncertain about how their
-              actual holdings are performing relative to the broader market and what actions they
-              should take.
+              financial apps, and social media. Generic market summaries provide overwhelming
+              information without context for individual portfolios, leaving investors uncertain
+              about how their actual holdings are performing relative to the broader market and what
+              actions they should take.
             </p>
             <p>
               Free investment apps typically offer either generic market news or basic portfolio
@@ -1378,8 +1497,8 @@ function FinnacleAICaseStudy() {
               Without personalized market intelligence, investors either ignore their portfolios
               entirely (fearing they'll miss something important) or constantly check generic news
               feeds that don't address their specific holdings. This leads to either panic selling
-              during market volatility or missed opportunities to rebalance based on actual portfolio
-              performance.
+              during market volatility or missed opportunities to rebalance based on actual
+              portfolio performance.
             </p>
           </div>
         </section>
@@ -1396,18 +1515,20 @@ function FinnacleAICaseStudy() {
           />
           <div className="space-y-4 text-sm leading-7 text-muted-foreground">
             <p>
-              FinnacleAI combines <strong className="text-foreground">live financial data APIs</strong>
-              (yfinance for stock prices, GNews for market news) with <strong className="text-foreground">
-              Claude 3.5 Sonnet on AWS Bedrock</strong> to generate personalized investment memos.
-              The FastAPI backend orchestrates data aggregation, caching frequently requested portfolios,
-              and passing grounded context to the LLM.
+              FinnacleAI combines{" "}
+              <strong className="text-foreground">live financial data APIs</strong>
+              (yfinance for stock prices, GNews for market news) with{" "}
+              <strong className="text-foreground">Claude 3.5 Sonnet on AWS Bedrock</strong> to
+              generate personalized investment memos. The FastAPI backend orchestrates data
+              aggregation, caching frequently requested portfolios, and passing grounded context to
+              the LLM.
             </p>
             <p>
               Claude 3.5 Sonnet was chosen for its superior instruction-following on structured memo
-              formats. The prompt explicitly instructs the model to reference actual price movements,
-              news headlines, and portfolio holdings rather than generic market commentary. The output
-              follows a consistent format: Executive Summary, Portfolio Performance, Market Context,
-              Holdings Deep Dive, and Action Items.
+              formats. The prompt explicitly instructs the model to reference actual price
+              movements, news headlines, and portfolio holdings rather than generic market
+              commentary. The output follows a consistent format: Executive Summary, Portfolio
+              Performance, Market Context, Holdings Deep Dive, and Action Items.
             </p>
           </div>
 
@@ -1431,11 +1552,11 @@ function FinnacleAICaseStudy() {
             title="Real-time aggregation from yfinance and GNews."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
-            The data pipeline fetches live price data, historical performance, key metrics, and recent
-            news articles for each stock in the user's portfolio. This data is aggregated, normalized,
-            and passed to Claude 3.5 Sonnet with explicit grounding instructions. The model cannot
-            hallucinate price movements or news events — it must reference actual data points retrieved
-            from the APIs.
+            The data pipeline fetches live price data, historical performance, key metrics, and
+            recent news articles for each stock in the user's portfolio. This data is aggregated,
+            normalized, and passed to Claude 3.5 Sonnet with explicit grounding instructions. The
+            model cannot hallucinate price movements or news events — it must reference actual data
+            points retrieved from the APIs.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -1466,10 +1587,10 @@ function FinnacleAICaseStudy() {
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
             FinnacleAI includes technical indicators for each stock in the portfolio: RSI (Relative
-            Strength Index) for overbought/oversold conditions, MACD (Moving Average Convergence Divergence)
-            for trend momentum, and moving averages for support/resistance levels. These indicators
-            help investors identify potential entry/exit points based on technical patterns rather
-            than just fundamental data.
+            Strength Index) for overbought/oversold conditions, MACD (Moving Average Convergence
+            Divergence) for trend momentum, and moving averages for support/resistance levels. These
+            indicators help investors identify potential entry/exit points based on technical
+            patterns rather than just fundamental data.
           </p>
 
           <UIImage
@@ -1492,20 +1613,25 @@ function FinnacleAICaseStudy() {
             title="Rapid prototyping with PartyRock, scalable backend with FastAPI."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
-            FinnacleAI was built using <strong className="text-foreground">AWS PartyRock</strong> for
-            rapid frontend prototyping with built-in authentication and database. The FastAPI backend
-            handles data aggregation, API key management, and LLM orchestration. DynamoDB stores user
-            portfolios and historical briefings, while Lambda manages background data refresh tasks.
+            FinnacleAI was built using <strong className="text-foreground">AWS PartyRock</strong>{" "}
+            for rapid frontend prototyping with built-in authentication and database. The FastAPI
+            backend handles data aggregation, API key management, and LLM orchestration. DynamoDB
+            stores user portfolios and historical briefings, while Lambda manages background data
+            refresh tasks.
           </p>
 
           <div className="rounded-lg border border-border bg-surface p-6">
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="space-y-2">
-                <div className="font-mono text-xs uppercase tracking-widest text-brand">Frontend</div>
+                <div className="font-mono text-xs uppercase tracking-widest text-brand">
+                  Frontend
+                </div>
                 <div className="font-mono text-sm">AWS PartyRock + React</div>
               </div>
               <div className="space-y-2">
-                <div className="font-mono text-xs uppercase tracking-widest text-brand">Backend</div>
+                <div className="font-mono text-xs uppercase tracking-widest text-brand">
+                  Backend
+                </div>
                 <div className="font-mono text-sm">FastAPI + Lambda</div>
               </div>
               <div className="space-y-2">
@@ -1522,13 +1648,44 @@ function FinnacleAICaseStudy() {
 /* ── Smart Resume Evaluator Case Study ────────────────────────────── */
 
 const SRE_LIGHTBOX_IMAGES: LightboxImage[] = [
-  { src: "/projects/smart-resume-evaluator/aws_services_flow.png", alt: "Smart Resume Evaluator architecture", caption: "System architecture — AWS Textract → Streamlit → S3 + DynamoDB + SNS" },
-  { src: "/projects/smart-resume-evaluator/UI_1.png", alt: "Streamlit interface", caption: "Streamlit interface — resume upload, job role selection, and AWS credential input" },
-  { src: "/projects/smart-resume-evaluator/ats_score.png", alt: "ATS score", caption: "ATS score breakdown with visual indicator — score ≥80 passes, below 80 triggers improvement suggestions" },
-  { src: "/projects/smart-resume-evaluator/missing_skills_learning_resources.png", alt: "Skill gap analysis", caption: "Skill gap analysis — present skills highlighted in green, missing skills with YouTube/Coursera learning resources" },
-  { src: "/projects/smart-resume-evaluator/Analysis_1.png", alt: "Evaluation results", caption: "Evaluation results dashboard — shows extracted details, skill match percentage, and report summary" },
-  { src: "/projects/smart-resume-evaluator/s3bucket.png", alt: "S3 bucket storage", caption: "S3 bucket storage — resumes and generated reports stored with versioning enabled" },
-  { src: "/projects/smart-resume-evaluator/admin_portsal.png", alt: "Admin portal", caption: "Admin portal — view all evaluations, download reports, manage student data" },
+  {
+    src: "/projects/smart-resume-evaluator/aws_services_flow.png",
+    alt: "Smart Resume Evaluator architecture",
+    caption: "System architecture — AWS Textract → Streamlit → S3 + DynamoDB + SNS",
+  },
+  {
+    src: "/projects/smart-resume-evaluator/UI_1.png",
+    alt: "Streamlit interface",
+    caption: "Streamlit interface — resume upload, job role selection, and AWS credential input",
+  },
+  {
+    src: "/projects/smart-resume-evaluator/ats_score.png",
+    alt: "ATS score",
+    caption:
+      "ATS score breakdown with visual indicator — score ≥80 passes, below 80 triggers improvement suggestions",
+  },
+  {
+    src: "/projects/smart-resume-evaluator/missing_skills_learning_resources.png",
+    alt: "Skill gap analysis",
+    caption:
+      "Skill gap analysis — present skills highlighted in green, missing skills with YouTube/Coursera learning resources",
+  },
+  {
+    src: "/projects/smart-resume-evaluator/Analysis_1.png",
+    alt: "Evaluation results",
+    caption:
+      "Evaluation results dashboard — shows extracted details, skill match percentage, and report summary",
+  },
+  {
+    src: "/projects/smart-resume-evaluator/s3bucket.png",
+    alt: "S3 bucket storage",
+    caption: "S3 bucket storage — resumes and generated reports stored with versioning enabled",
+  },
+  {
+    src: "/projects/smart-resume-evaluator/admin_portsal.png",
+    alt: "Admin portal",
+    caption: "Admin portal — view all evaluations, download reports, manage student data",
+  },
 ];
 
 function SmartResumeEvaluatorCaseStudy() {
@@ -1542,9 +1699,13 @@ function SmartResumeEvaluatorCaseStudy() {
       {/* 01 Demo Video */}
       <Reveal>
         <section className="py-8 sm:py-10">
-          <SectionHeading eyebrow="01 · Demo Video" title="Full end-to-end evaluation walkthrough." />
+          <SectionHeading
+            eyebrow="01 · Demo Video"
+            title="Full end-to-end evaluation walkthrough."
+          />
           <p className="mb-6 text-sm leading-7 text-muted-foreground sm:text-base">
-            Watch the complete evaluation flow: resume upload, AWS Textract parsing, TF-IDF cosine similarity scoring, missing skill identification, and automated S3/SNS report pipeline.
+            Watch the complete evaluation flow: resume upload, AWS Textract parsing, TF-IDF cosine
+            similarity scoring, missing skill identification, and automated S3/SNS report pipeline.
           </p>
           <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-lg">
             <video
@@ -1553,7 +1714,10 @@ function SmartResumeEvaluatorCaseStudy() {
               aria-label="Smart Resume Evaluator demo video"
               poster="/projects/smart-resume-evaluator/UI_1.png"
             >
-              <source src="/projects/smart-resume-evaluator/smart-resume-evaluator-demo.mp4" type="video/mp4" />
+              <source
+                src="/projects/smart-resume-evaluator/smart-resume-evaluator-demo.mp4"
+                type="video/mp4"
+              />
               Your browser does not support the video tag.
             </video>
           </div>
@@ -1572,16 +1736,17 @@ function SmartResumeEvaluatorCaseStudy() {
           <div className="space-y-4 text-sm leading-7 text-muted-foreground">
             <p>
               Most students and job seekers have no visibility into how Applicant Tracking Systems
-              actually parse and score their resumes against job descriptions. Generic resume feedback
-              tools either provide superficial suggestions or use unclear scoring algorithms, leaving
-              candidates guessing about why their resumes get filtered out early by recruiters.
+              actually parse and score their resumes against job descriptions. Generic resume
+              feedback tools either provide superficial suggestions or use unclear scoring
+              algorithms, leaving candidates guessing about why their resumes get filtered out early
+              by recruiters.
             </p>
             <p>
-              Without understanding the specific requirements of ATS systems, students upload resumes
-              that may have perfect content but fail basic parsing criteria — missing section headers,
-              unconventional formatting that breaks the text extraction, or skill keywords that don't
-              match the job description's terminology. This results in qualified candidates being
-              automatically rejected before human review even begins.
+              Without understanding the specific requirements of ATS systems, students upload
+              resumes that may have perfect content but fail basic parsing criteria — missing
+              section headers, unconventional formatting that breaks the text extraction, or skill
+              keywords that don't match the job description's terminology. This results in qualified
+              candidates being automatically rejected before human review even begins.
             </p>
           </div>
 
@@ -1615,18 +1780,23 @@ function SmartResumeEvaluatorCaseStudy() {
           />
           <div className="space-y-4 text-sm leading-7 text-muted-foreground">
             <p>
-              Smart Resume Evaluator uses a <strong className="text-foreground">fully serverless
-              AWS architecture</strong> with <strong className="text-foreground">AWS Textract</strong>
-              for layout-aware PDF parsing, <strong className="text-foreground">Streamlit</strong> for
-              the web interface, and <strong className="text-foreground">TF-IDF vectorization</strong>
+              Smart Resume Evaluator uses a{" "}
+              <strong className="text-foreground">fully serverless AWS architecture</strong> with{" "}
+              <strong className="text-foreground">AWS Textract</strong>
+              for layout-aware PDF parsing, <strong className="text-foreground">
+                Streamlit
+              </strong>{" "}
+              for the web interface, and{" "}
+              <strong className="text-foreground">TF-IDF vectorization</strong>
               with cosine similarity for explainable ATS scoring.
             </p>
             <p>
               The scoring algorithm quantifies how well resume skills match job description keywords
-              using cosine similarity between TF-IDF vectors — not just keyword counting, but weighted
-              term importance. The system extracts personal details (name, email, projects), identifies
-              skills, and compares against predefined job role skill sets stored in JSON files. Missing
-              skills come with YouTube and Coursera learning resource links.
+              using cosine similarity between TF-IDF vectors — not just keyword counting, but
+              weighted term importance. The system extracts personal details (name, email,
+              projects), identifies skills, and compares against predefined job role skill sets
+              stored in JSON files. Missing skills come with YouTube and Coursera learning resource
+              links.
             </p>
           </div>
 
@@ -1650,10 +1820,11 @@ function SmartResumeEvaluatorCaseStudy() {
             title="Layout-aware extraction with AWS Textract."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
-            Unlike naive PDF text extraction that loses formatting and structure, AWS Textract provides
-            layout-aware parsing that preserves table structures, section headers, and text hierarchy.
-            This ensures the ATS simulation more closely mimics how real ATS systems parse resumes,
-            especially those with formatting like two-column layouts, bullet points, and section dividers.
+            Unlike naive PDF text extraction that loses formatting and structure, AWS Textract
+            provides layout-aware parsing that preserves table structures, section headers, and text
+            hierarchy. This ensures the ATS simulation more closely mimics how real ATS systems
+            parse resumes, especially those with formatting like two-column layouts, bullet points,
+            and section dividers.
           </p>
 
           <UIImage
@@ -1693,7 +1864,9 @@ function SmartResumeEvaluatorCaseStudy() {
               src="/projects/smart-resume-evaluator/missing_skills_learning_resources.png"
               alt="Skill gap analysis"
               caption="Skill gap analysis — missing skills with YouTube/Coursera learning resources"
-              onClick={() => open(idx("/projects/smart-resume-evaluator/missing_skills_learning_resources.png"))}
+              onClick={() =>
+                open(idx("/projects/smart-resume-evaluator/missing_skills_learning_resources.png"))
+              }
             />
           </div>
         </section>
@@ -1709,8 +1882,8 @@ function SmartResumeEvaluatorCaseStudy() {
             title="Serverless storage with S3, DynamoDB, and SNS notifications."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
-            The architecture uses <strong className="text-foreground">Amazon S3</strong> for immutable
-            file storage of resumes and evaluation reports (with versioning enabled),{" "}
+            The architecture uses <strong className="text-foreground">Amazon S3</strong> for
+            immutable file storage of resumes and evaluation reports (with versioning enabled),{" "}
             <strong className="text-foreground">Amazon DynamoDB</strong> for zero-ops storage of
             evaluation metadata (automatic scaling, built-in backup), and{" "}
             <strong className="text-foreground">Amazon SNS</strong> for event-driven notifications

@@ -11,7 +11,7 @@ Portfolio website showcasing my projects, certifications, and experience as an A
 - **Framework**: TanStack Start (React + Vite)
 - **Styling**: Tailwind CSS
 - **Icons**: Lucide React
-- **Deployment**: Cloudflare Pages
+- **Deployment**: Vercel (Nitro Build Output API)
 
 ## Features
 
@@ -57,12 +57,12 @@ bun run build
 
 ## Deployment
 
-### Cloudflare Pages (Recommended)
+### Vercel (Primary)
 
-1. Push code to GitHub
-2. Connect repository in Cloudflare Pages dashboard
-3. Build command: `npm run build`
-4. Output directory: `.output/public`
+1. Push code to GitHub (`Rachit-Jain-24/Rachit-Jain-Dev-Portfolio`)
+2. Import/connect the repository in the Vercel dashboard
+3. Vercel sets `VERCEL=1`, which instructs Nitro to emit `.vercel/output` (Build Output API v3) automatically via `npm run build`
+4. No manual `outputDirectory` or SPA rewrite override is needed — `vercel.json` handles install/build commands and static asset caching headers
 
 ## Contact
 

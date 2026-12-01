@@ -2,7 +2,18 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/Reveal";
 import { ArchThumb } from "@/components/ArchThumb";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
-import { profile, projects, publications, experience, skills, journey, certifications, achievements, certificates, currentlyLearning } from "@/data/portfolio";
+import {
+  profile,
+  projects,
+  publications,
+  experience,
+  skills,
+  journey,
+  certifications,
+  achievements,
+  certificates,
+  currentlyLearning,
+} from "@/data/portfolio";
 
 const title = "Rachit Jain — Portfolio";
 const description =
@@ -56,21 +67,34 @@ function Index() {
       <SiteHeader />
 
       {/* HERO */}
-      <section id="top" className="relative mx-auto max-w-6xl px-5 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-20 md:pb-20 md:pt-28 overflow-hidden">
+      <section
+        id="top"
+        className="relative mx-auto max-w-6xl px-5 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-20 md:pb-20 md:pt-28 overflow-hidden"
+      >
         {/* Background gradient */}
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-gradient-to-br from-brand/30 to-transparent rounded-full blur-3xl opacity-70 dark:opacity-50 sm:w-[500px] sm:h-[500px] sm:top-1/4 sm:left-1/4" />
           <div className="absolute bottom-1/4 right-1/4 w-[350px] h-[350px] bg-gradient-to-tl from-purple-500/20 to-transparent rounded-full blur-2xl opacity-50 dark:opacity-30 sm:w-[400px] sm:h-[400px] sm:bottom-1/4 sm:right-1/4" />
         </div>
-        
+
         {/* Stack badges visual - only show on larger screens */}
         <div className="absolute top-12 right-4 -z-10 hidden md:block">
           <div className="flex flex-wrap gap-2 max-w-[300px]">
-            <div className="px-3 py-1.5 rounded bg-card/90 border border-border text-xs text-foreground backdrop-blur shadow-sm">Python</div>
-            <div className="px-3 py-1.5 rounded bg-card/90 border border-border text-xs text-foreground backdrop-blur shadow-sm">AWS</div>
-            <div className="px-3 py-1.5 rounded bg-card/90 border border-border text-xs text-foreground backdrop-blur shadow-sm">React</div>
-            <div className="px-3 py-1.5 rounded bg-card/90 border border-border text-xs text-foreground backdrop-blur shadow-sm">FastAPI</div>
-            <div className="px-3 py-1.5 rounded bg-card/90 border border-border text-xs text-foreground backdrop-blur shadow-sm">LangChain</div>
+            <div className="px-3 py-1.5 rounded bg-card/90 border border-border text-xs text-foreground backdrop-blur shadow-sm">
+              Python
+            </div>
+            <div className="px-3 py-1.5 rounded bg-card/90 border border-border text-xs text-foreground backdrop-blur shadow-sm">
+              AWS
+            </div>
+            <div className="px-3 py-1.5 rounded bg-card/90 border border-border text-xs text-foreground backdrop-blur shadow-sm">
+              React
+            </div>
+            <div className="px-3 py-1.5 rounded bg-card/90 border border-border text-xs text-foreground backdrop-blur shadow-sm">
+              FastAPI
+            </div>
+            <div className="px-3 py-1.5 rounded bg-card/90 border border-border text-xs text-foreground backdrop-blur shadow-sm">
+              LangChain
+            </div>
           </div>
         </div>
 
@@ -87,7 +111,7 @@ function Index() {
                 />
               </div>
             </div>
-            
+
             {/* Bio Content */}
             <div className="flex-1 w-full text-center md:text-left">
               <h1 className="font-mono text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">
@@ -144,7 +168,9 @@ function Index() {
                 key={s.label}
                 className="rounded-md border border-border bg-card p-3 text-center transition-colors hover:border-brand sm:p-5"
               >
-                <div className="font-mono text-2xl font-semibold tracking-tight sm:text-3xl">{s.value}</div>
+                <div className="font-mono text-2xl font-semibold tracking-tight sm:text-3xl">
+                  {s.value}
+                </div>
                 <div className="mt-1 font-mono text-[9px] uppercase tracking-widest text-muted-foreground sm:text-[11px]">
                   {s.label}
                 </div>
@@ -158,14 +184,17 @@ function Index() {
       <section id="about" className="border-t border-border bg-surface/50">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
           <Reveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">About</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">
+              About
+            </p>
             <h2 className="mt-3 font-mono text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">
               From curious student to production AI.
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              I'm a B.Tech Computer Science & Engineering (Data Science) graduate from Svkm's Narsee Monjee Institute of Management Studies Hyderabad (NMIMS).
-              I specialise in building RAG pipelines and AI systems that handle real users and real edge cases not just notebook demos.
-              My work has been peer-reviewed and published at IEEE twice.
+              I'm a B.Tech Computer Science & Engineering (Data Science) graduate from Svkm's Narsee
+              Monjee Institute of Management Studies Hyderabad (NMIMS). I specialise in building RAG
+              pipelines and AI systems that handle real users and real edge cases not just notebook
+              demos. My work has been peer-reviewed and published at IEEE twice.
             </p>
           </Reveal>
 
@@ -183,8 +212,12 @@ function Index() {
                       <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground sm:text-[11px]">
                         {j.year}
                       </div>
-                      <div className="mt-0.5 font-mono text-sm font-semibold sm:text-base">{j.title}</div>
-                      <div className="mt-1 max-w-[46ch] text-xs text-muted-foreground sm:text-sm">{j.body}</div>
+                      <div className="mt-0.5 font-mono text-sm font-semibold sm:text-base">
+                        {j.title}
+                      </div>
+                      <div className="mt-1 max-w-[46ch] text-xs text-muted-foreground sm:text-sm">
+                        {j.body}
+                      </div>
                     </div>
                   </li>
                 ))}
@@ -194,11 +227,13 @@ function Index() {
             {/* Credentials + Certs */}
             <Reveal delay={140}>
               <div className="space-y-3 sm:space-y-4">
-                <div className="rounded-md border border-border bg-card p-3 sm:p-4 sm:p-5">
+                <div className="rounded-md border border-border bg-card p-3 sm:p-5">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground sm:text-[11px]">
                     Education
                   </p>
-                  <p className="mt-2 font-mono text-sm font-semibold sm:text-base">{profile.education}</p>
+                  <p className="mt-2 font-mono text-sm font-semibold sm:text-base">
+                    {profile.education}
+                  </p>
                 </div>
                 {certifications.map((c) => (
                   <div
@@ -209,7 +244,9 @@ function Index() {
                       <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground sm:text-[10px]">
                         {c.issuer}
                       </p>
-                      <p className="mt-0.5 font-mono text-sm font-semibold sm:text-base">{c.name}</p>
+                      <p className="mt-0.5 font-mono text-sm font-semibold sm:text-base">
+                        {c.name}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -223,7 +260,9 @@ function Index() {
       <section id="projects" className="border-t border-border">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
           <Reveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">Selected Projects</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">
+              Selected Projects
+            </p>
             <h2 className="mt-3 font-mono text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">
               Systems shipped, not demos.
             </h2>
@@ -238,7 +277,9 @@ function Index() {
                 >
                   <div className="flex items-start justify-between gap-3 sm:gap-4">
                     <div>
-                      <h3 className="font-mono text-base font-semibold tracking-tight sm:text-lg">{p.name}</h3>
+                      <h3 className="font-mono text-base font-semibold tracking-tight sm:text-lg">
+                        {p.name}
+                      </h3>
                       <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground sm:text-[11px]">
                         {p.tagline}
                       </p>
@@ -249,7 +290,9 @@ function Index() {
                       </span>
                     ) : null}
                   </div>
-                  <p className="mt-4 text-xs leading-relaxed text-muted-foreground sm:text-sm">{p.problem}</p>
+                  <p className="mt-4 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                    {p.problem}
+                  </p>
                   <div className="mt-4 overflow-hidden rounded-md border border-border bg-surface sm:mt-5">
                     {p.cover ? (
                       <img
@@ -266,11 +309,17 @@ function Index() {
                     {p.stack.slice(0, 4).map((t) => (
                       <Tag key={t}>{t}</Tag>
                     ))}
-                    {p.stack.length > 4 && <span className="text-[9px] text-muted-foreground sm:text-[10px]">+{p.stack.length - 4}</span>}
+                    {p.stack.length > 4 && (
+                      <span className="text-[9px] text-muted-foreground sm:text-[10px]">
+                        +{p.stack.length - 4}
+                      </span>
+                    )}
                   </div>
                   <span className="mt-4 font-mono text-[10px] uppercase tracking-widest text-brand sm:mt-6 sm:text-xs">
                     View Case Study{" "}
-                    <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                    <span className="inline-block transition-transform group-hover:translate-x-1">
+                      →
+                    </span>
                   </span>
                 </Link>
               </Reveal>
@@ -283,7 +332,9 @@ function Index() {
       <section id="research" className="border-t border-border bg-surface/50">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
           <Reveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">Research</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">
+              Research
+            </p>
             <h2 className="mt-3 font-mono text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">
               IEEE publications.
             </h2>
@@ -298,7 +349,9 @@ function Index() {
                   <h3 className="mt-3 max-w-3xl font-mono text-lg font-semibold tracking-tight sm:text-xl md:text-2xl">
                     {pub.title}
                   </h3>
-                  <p className="mt-3 max-w-2xl text-xs text-muted-foreground sm:text-sm">{pub.summary}</p>
+                  <p className="mt-3 max-w-2xl text-xs text-muted-foreground sm:text-sm">
+                    {pub.summary}
+                  </p>
                   <a
                     href={pub.link}
                     target="_blank"
@@ -330,7 +383,9 @@ function Index() {
       <section id="experience" className="border-t border-border">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
           <Reveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">Experience</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">
+              Experience
+            </p>
             <h2 className="mt-3 font-mono text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">
               Where I've shipped from.
             </h2>
@@ -344,8 +399,7 @@ function Index() {
                   </div>
                   <div>
                     <h3 className="font-mono text-sm font-semibold sm:text-base">
-                      {e.role} —{" "}
-                      <span className="text-muted-foreground">{e.org}</span>
+                      {e.role} — <span className="text-muted-foreground">{e.org}</span>
                     </h3>
                     <ul className="mt-2 space-y-1 text-xs text-muted-foreground sm:text-sm">
                       {e.points.map((pt) => (
@@ -361,7 +415,9 @@ function Index() {
                       >
                         <img src="/playstore.png" alt="Google Play" className="size-4" />
                         View on Google Play
-                        <span className="font-mono text-[9px] text-muted-foreground sm:text-xs">↗</span>
+                        <span className="font-mono text-[9px] text-muted-foreground sm:text-xs">
+                          ↗
+                        </span>
                       </a>
                     )}
                   </div>
@@ -376,7 +432,9 @@ function Index() {
       <section id="stack" className="border-t border-border bg-surface/50">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
           <Reveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">Stack</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">
+              Stack
+            </p>
             <h2 className="mt-3 font-mono text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">
               The ecosystem I build in.
             </h2>
@@ -404,35 +462,39 @@ function Index() {
       <section id="achievements" className="border-t border-border bg-surface/50">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
           <Reveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">Achievements</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">
+              Achievements
+            </p>
             <h2 className="mt-3 font-mono text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">
               Certifications & Recognitions.
             </h2>
           </Reveal>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-3">
-            {achievements
-              .sort((a, b) => (b as any).date.localeCompare((a as any).date))
+            {[...achievements]
+              .sort((a, b) => b.date.localeCompare(a.date))
               .map((a, i) => (
-                <Reveal key={i} delay={i * 60}>
+                <Reveal key={a.title} delay={i * 60}>
                   <a
-                    href={(a as any).credlyUrl}
+                    href={a.credlyUrl}
                     target="_blank"
                     rel="noreferrer noopener"
                     className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-all hover:border-brand hover:shadow-md"
                   >
                     <div className="relative flex items-center justify-center bg-surface px-2 py-2 sm:px-4 sm:py-3">
                       <img
-                        src={(a as any).imageUrl}
-                        alt={(a as any).title}
+                        src={a.imageUrl}
+                        alt={a.title}
                         className="max-h-24 w-full object-contain sm:max-h-32"
                       />
                     </div>
                     <div className="p-3 sm:p-4">
-                      <h3 className="font-mono text-base font-semibold">{(a as any).title}</h3>
+                      <h3 className="font-mono text-base font-semibold">{a.title}</h3>
                       <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground sm:text-[11px]">
-                        {(a as any).issuer}
+                        {a.issuer}
                       </p>
-                      <p className="mt-2 font-mono text-[10px] text-muted-foreground sm:text-xs">{(a as any).date}</p>
+                      <p className="mt-2 font-mono text-[10px] text-muted-foreground sm:text-xs">
+                        {a.date}
+                      </p>
                     </div>
                   </a>
                 </Reveal>
@@ -445,12 +507,14 @@ function Index() {
       <section id="certificates" className="border-t border-border">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
           <Reveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">Certificates</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">
+              Certificates
+            </p>
             <h2 className="mt-3 font-mono text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">
               Official Certifications.
             </h2>
           </Reveal>
-          
+
           {/* Certificate Cards - Enhanced Layout */}
           <div className="mt-6 space-y-4 sm:mt-8">
             {certificates.map((c, i) => (
@@ -470,11 +534,21 @@ function Index() {
                         className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
-                    
+
                     {/* Content Section */}
                     <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
                       <div className="mb-2 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-brand md:mb-3 md:text-[11px]">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
                           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                           <polyline points="14 2 14 8 20 8" />
                           <line x1="16" x2="8" y1="13" y2="13" />
@@ -493,7 +567,17 @@ function Index() {
                       </div>
                       <div className="mt-auto flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-brand transition-colors group-hover:text-brand sm:text-xs">
                         <span>View Certificate</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
                           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                           <polyline points="15 3 21 3 21 9" />
                           <line x1="10" x2="21" y1="14" y2="3" />
@@ -505,7 +589,7 @@ function Index() {
               </Reveal>
             ))}
           </div>
-          
+
           {/* Research Paper Certificates Section - Commented Out */}
           {/* 
           <Reveal delay={200}>
@@ -561,7 +645,9 @@ function Index() {
       <section id="learning" className="border-t border-border">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
           <Reveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">Currently Exploring</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand sm:text-xs">
+              Currently Exploring
+            </p>
             <h2 className="mt-3 font-mono text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">
               What I'm currently learning & building.
             </h2>
@@ -588,4 +674,3 @@ function Index() {
     </div>
   );
 }
-

@@ -9,3 +9,4 @@ build
 firebase-debug.log
 
 .vercel
+brag-output/

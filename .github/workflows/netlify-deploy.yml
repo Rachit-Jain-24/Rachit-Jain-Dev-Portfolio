@@ -1,8 +1,6 @@
 name: Deploy to Netlify
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -31,4 +29,4 @@ jobs:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: |
-          npx netlify-cli deploy --dir=dist --prod --site="$NETLIFY_SITE_ID"
+          npx netlify-cli deploy --dir=.output/public --prod --site="$NETLIFY_SITE_ID"
