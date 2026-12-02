@@ -611,6 +611,9 @@ export const experience = [
   {
     role: "Software Engineer Intern",
     org: "NextGen Services",
+    logo: "/nextgen-logo.jpg",
+    logoInvertDark: false,
+    logoLightBg: true,
     period: "Jun 2025 – Aug 2025 · Hyderabad",
     points: [
       "Spun up a RAG chatbot to answer employee FAQs — ended up using it for a few months before the team took it over.",

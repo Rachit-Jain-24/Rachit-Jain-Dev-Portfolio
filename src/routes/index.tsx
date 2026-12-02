@@ -402,25 +402,38 @@ function Index() {
                     <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground sm:text-xs">
                       {e.period}
                     </div>
-                    {e.logo && (
-                      <a
-                        href={e.orgUrl ?? "#"}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        aria-label={`${e.org} website`}
-                        className="inline-flex items-center rounded-md border border-border bg-card px-2.5 py-1.5 transition-colors hover:border-brand"
-                      >
-                        <img
-                          src={e.logo}
-                          alt={`${e.org} logo`}
-                          className={
-                            e.logoInvertDark
-                              ? "h-8 w-auto dark:brightness-0 dark:invert"
-                              : "h-11 w-auto"
-                          }
-                        />
-                      </a>
-                    )}
+                    {e.logo &&
+                      (() => {
+                        const logoImg = (
+                          <img
+                            src={e.logo}
+                            alt={`${e.org} logo`}
+                            className={
+                              e.logoInvertDark
+                                ? "h-8 w-auto dark:brightness-0 dark:invert"
+                                : e.logoLightBg
+                                  ? "h-7 w-auto"
+                                  : "h-11 w-auto"
+                            }
+                          />
+                        );
+                        const boxClass = `inline-flex items-center rounded-md border border-border px-2.5 py-1.5 ${
+                          e.logoLightBg ? "bg-white" : "bg-card"
+                        }`;
+                        return e.orgUrl ? (
+                          <a
+                            href={e.orgUrl}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            aria-label={`${e.org} website`}
+                            className={`${boxClass} transition-colors hover:border-brand`}
+                          >
+                            {logoImg}
+                          </a>
+                        ) : (
+                          <div className={boxClass}>{logoImg}</div>
+                        );
+                      })()}
                   </div>
                   <div>
                     <h3 className="font-mono text-sm font-semibold sm:text-base">
