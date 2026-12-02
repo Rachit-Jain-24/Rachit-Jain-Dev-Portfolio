@@ -52,28 +52,28 @@ export const profile = {
 export const journey = [
   {
     year: "2022",
-    title: "Started Computer Science",
-    body: "Programming, software development and data foundations.",
+    title: "B.Tech CSE (Data Science) · NMIMS Hyderabad",
+    body: "Started undergraduate studies in Computer Science & Data Science, building core foundations in Python, SQL, machine learning, and IEEE research.",
   },
   {
-    year: "2023",
-    title: "Software & Data Foundations",
-    body: "Python, SQL, application development and data science.",
+    year: "Feb – Jun 2025",
+    title: "Software Developer · Mahbubnagar District Administration",
+    body: "Digitized hostel management across 100+ government facilities with Firebase and shipped the Android app to Google Play.",
   },
   {
-    year: "2024",
-    title: "AI & Machine Learning",
-    body: "NLP, RAG and intelligent applications.",
-  },
-  {
-    year: "2025",
-    title: "AI Engineering",
-    body: "RAG systems, AWS, software projects and professional experience.",
+    year: "Jun – Aug 2025",
+    title: "Software Engineer Intern · NextGen Services",
+    body: "Built and shipped an internal RAG chatbot for employee FAQs with a responsive React and Tailwind CSS interface.",
   },
   {
     year: "2026",
-    title: "B.Tech CSDS Graduate · AI Engineer @ AIDENAI",
-    body: "Graduated from NMIMS Hyderabad and joined AIDENAI in September 2026 as an AI Engineer.",
+    title: "B.Tech Graduate & IEEE Published Author",
+    body: "Completed B.Tech CSDS at NMIMS Hyderabad and published Federated RAG research (Campus Assistant) at IEEE ICoECIT 2026.",
+  },
+  {
+    year: "Sep 2026 – Present",
+    title: "AI Engineer · AIDENAI",
+    body: "Joined AIDENAI as an AI Engineer building production GenAI, RAG, and agentic AI systems, earning three OpenAI Partner Network credentials.",
   },
 ];
 
@@ -619,10 +619,9 @@ export const experience = [
     logoLightBg: true,
     period: "Jun 2025 – Aug 2025 · Hyderabad",
     points: [
-      "Spun up a RAG chatbot to answer employee FAQs — ended up using it for a few months before the team took it over.",
-      "Linked the backend retrieval with a clean React interface so employees could chat naturally.",
-      "Put together a responsive UI with React and Tailwind that actually worked on mobile too.",
-      "Connected the frontend to the backend so everything actually worked end-to-end.",
+      "Built and shipped an internal RAG chatbot for employee FAQs, adopted in production before handing off to the core team.",
+      "Integrated the backend retrieval pipeline with a responsive React and Tailwind CSS chat interface.",
+      "Delivered end-to-end frontend-to-backend integration across desktop and mobile viewports.",
     ],
   },
   {
@@ -636,10 +635,10 @@ export const experience = [
     playStoreLink:
       "https://play.google.com/store/apps/details?id=com.mbnrvidhyaeye.hostelsurvey&pcampaignid=web_share",
     points: [
-      "Joined a small team to digitize hostel management for 100+ government facilities.",
-      "Built role-based auth and real-time dashboards with Firebase — got to see how government workflows really work.",
-      "Helped test, deploy, and get the app fully deployed across multiple districts.",
-      "Saw the app hit the Play Store — cool seeing government officials actually using it.",
+      "Digitized hostel management workflows across 100+ government facilities with a small engineering team.",
+      "Implemented role-based authentication and real-time monitoring dashboards backed by Firebase.",
+      "Supported QA testing and production rollout across multiple districts.",
+      "Shipped the Android application to the Google Play Store for active use by district officials.",
     ],
   },
 ];

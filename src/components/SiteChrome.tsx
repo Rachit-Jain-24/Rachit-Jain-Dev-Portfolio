@@ -245,7 +245,7 @@ export function SiteFooter() {
           (Data Science) from NMIMS Hyderabad, focused on GenAI, RAG, agentic systems, and cloud
           infrastructure. Let's connect.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-2 sm:gap-3">
+        <div className="mt-8 flex flex-wrap justify-start gap-2 sm:gap-3">
           <a
             href={`mailto:${profile.email}`}
             className="rounded-md bg-foreground px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-background transition-opacity hover:opacity-85 sm:px-4 sm:py-2.5 sm:text-xs"

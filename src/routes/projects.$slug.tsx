@@ -445,6 +445,7 @@ function CampusAssistantCaseStudy() {
           <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-lg">
             <video
               controls
+              preload="none"
               className="w-full"
               aria-label="Campus Assistant demo video"
               poster="/projects/campus-assistant/first_interface_chat.jpg"
@@ -798,7 +799,12 @@ function GenericCaseStudy({ project }: { project: Project }) {
             <section className="py-8 sm:py-10">
               <SectionHeading eyebrow="01 · Demo Video" title="Walkthrough." />
               <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-lg">
-                <video controls className="w-full" aria-label={`${project.name} demo`}>
+                <video
+                  controls
+                  preload="none"
+                  className="w-full"
+                  aria-label={`${project.name} demo`}
+                >
                   <source src={project.demoMedia} type="video/mp4" />
                 </video>
               </div>
@@ -1455,6 +1461,7 @@ function FinnacleAICaseStudy() {
           <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-lg">
             <video
               controls
+              preload="none"
               className="w-full"
               aria-label="FinnacleAI demo video"
               poster="/projects/finnacleai/homepage_stock selection.png"
@@ -1718,6 +1725,7 @@ function SmartResumeEvaluatorCaseStudy() {
           <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-lg">
             <video
               controls
+              preload="none"
               className="w-full"
               aria-label="Smart Resume Evaluator demo video"
               poster="/projects/smart-resume-evaluator/UI_1.png"
