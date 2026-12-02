@@ -625,7 +625,8 @@ export const experience = [
   {
     role: "Software Developer",
     org: "Mahbubnagar District Administration",
-    orgUrl: "https://www.telangana.gov.in/",
+    orgUrl:
+      "https://play.google.com/store/apps/details?id=com.mbnrvidhyaeye.hostelsurvey&pcampaignid=web_share",
     logo: "/telangana-logo.png",
     logoInvertDark: false,
     period: "Feb 2025 – Jun 2025 · Telangana",
