@@ -13,11 +13,12 @@ import {
   achievements,
   certificates,
   currentlyLearning,
+  SITE_URL,
 } from "@/data/portfolio";
 
 const title = "Rachit Jain — Portfolio";
 const description =
-  "AI Engineer building multi-agent systems and production RAG. 91% RAG accuracy, 200+ users served, IEEE published 2024 & 2026.";
+  "AI Engineer at AIDENAI building GenAI, multi-agent systems, and production RAG. OpenAI Partner Network certified, 91% RAG accuracy, 200+ users served, IEEE published 2024 & 2026.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,14 +28,14 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
-      { property: "og:image", content: "/newprofilephoto.jpeg" },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: `${SITE_URL}/newprofilephoto.jpeg` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: "/newprofilephoto.jpeg" },
+      { name: "twitter:image", content: `${SITE_URL}/newprofilephoto.jpeg` },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
     scripts: [
       {
         type: "application/ld+json",
@@ -49,7 +50,8 @@ export const Route = createFileRoute("/")({
           },
           alumniOf: "NMIMS Hyderabad",
           knowsAbout: ["Retrieval Augmented Generation", "Multi-Agent Systems", "AWS Bedrock"],
-          image: "/newprofilephoto.jpeg",
+          url: `${SITE_URL}/`,
+          image: `${SITE_URL}/newprofilephoto.jpeg`,
         }),
       },
     ],

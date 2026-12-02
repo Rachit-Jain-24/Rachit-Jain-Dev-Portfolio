@@ -75,19 +75,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Rachit Jain — AI Engineer" },
-      { name: "description", content: "AI Engineer — Multi-Agent Systems & Production RAG." },
+      {
+        name: "description",
+        content: "AI Engineer at AIDENAI — GenAI, Multi-Agent Systems & Production RAG.",
+      },
       { name: "author", content: "Rachit Jain" },
       { property: "og:title", content: "Rachit Jain — AI Engineer" },
       {
         property: "og:description",
-        content: "AI Engineer — Multi-Agent Systems & Production RAG.",
+        content: "AI Engineer at AIDENAI — GenAI, Multi-Agent Systems & Production RAG.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Rachit Jain — AI Engineer" },
       {
         name: "twitter:description",
-        content: "AI Engineer — Multi-Agent Systems & Production RAG.",
+        content: "AI Engineer at AIDENAI — GenAI, Multi-Agent Systems & Production RAG.",
       },
     ],
     links: [

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { Reveal } from "@/components/Reveal";
 import { ArchThumb } from "@/components/ArchThumb";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
-import { profile, projects, type Project } from "@/data/portfolio";
+import { profile, projects, SITE_URL, type Project } from "@/data/portfolio";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
@@ -23,10 +23,18 @@ export const Route = createFileRoute("/projects/$slug")({
         { property: "og:title", content: t },
         { property: "og:description", content: loaderData.project.problem },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: `/projects/${params.slug}` },
+        { property: "og:url", content: `${SITE_URL}/projects/${params.slug}` },
+        {
+          property: "og:image",
+          content: `${SITE_URL}${loaderData.project.cover ?? profile.profilePhoto}`,
+        },
         { name: "twitter:card", content: "summary_large_image" },
+        {
+          name: "twitter:image",
+          content: `${SITE_URL}${loaderData.project.cover ?? profile.profilePhoto}`,
+        },
       ],
-      links: [{ rel: "canonical", href: `/projects/${params.slug}` }],
+      links: [{ rel: "canonical", href: `${SITE_URL}/projects/${params.slug}` }],
     };
   },
   component: CaseStudy,
@@ -509,11 +517,11 @@ function CampusAssistantCaseStudy() {
 
       <Divider />
 
-      {/* 02 System Design */}
+      {/* 03 System Design */}
       <Reveal>
         <section className="py-8 sm:py-10">
           <SectionHeading
-            eyebrow="02 · System Design"
+            eyebrow="03 · System Design"
             title="Federated RAG with context-aware domain routing."
           />
           <div className="space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
@@ -556,11 +564,11 @@ function CampusAssistantCaseStudy() {
 
       <Divider />
 
-      {/* 03 Knowledge Base */}
+      {/* 04 Knowledge Base */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="03 · Knowledge Base"
+            eyebrow="04 · Knowledge Base"
             title="Per-school ingestion and rebuild pipeline."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground sm:text-base">
@@ -589,11 +597,11 @@ function CampusAssistantCaseStudy() {
 
       <Divider />
 
-      {/* 04 Multilingual & Voice */}
+      {/* 05 Multilingual & Voice */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="04 · Multilingual & Voice"
+            eyebrow="05 · Multilingual & Voice"
             title="Three languages. One pipeline."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground sm:text-base">
@@ -631,10 +639,10 @@ function CampusAssistantCaseStudy() {
 
       <Divider />
 
-      {/* 05 User Experience */}
+      {/* 06 User Experience */}
       <Reveal>
         <section className="py-10">
-          <SectionHeading eyebrow="05 · User Experience" title="From query to grounded answer." />
+          <SectionHeading eyebrow="06 · User Experience" title="From query to grounded answer." />
           <p className="mb-6 text-sm leading-7 text-muted-foreground sm:text-base">
             The system displays the source document and section alongside every answer — a
             transparency mechanism that lets students verify policy claims directly. The
@@ -668,11 +676,11 @@ function CampusAssistantCaseStudy() {
 
       <Divider />
 
-      {/* 06 Routing Logic */}
+      {/* 07 Routing Logic */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="06 · Routing Logic"
+            eyebrow="07 · Routing Logic"
             title="How the domain router classifies queries."
           />
           <div className="space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
@@ -701,11 +709,11 @@ function CampusAssistantCaseStudy() {
 
       <Divider />
 
-      {/* 07 Evaluation */}
+      {/* 08 Evaluation */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="07 · Evaluation"
+            eyebrow="08 · Evaluation"
             title="60 questions. 120 graded answers. Real policy conflicts."
           />
           <div className="space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
@@ -825,7 +833,7 @@ function GenericCaseStudy({ project }: { project: Project }) {
 
       <Reveal>
         <section className="py-10">
-          <SectionHeading eyebrow="02 · Architecture" title="How it's built." />
+          <SectionHeading eyebrow="03 · Architecture" title="How it's built." />
           {project.architectureImage ? (
             <DiagramImage
               src={project.architectureImage}
@@ -851,7 +859,7 @@ function GenericCaseStudy({ project }: { project: Project }) {
 
       <Reveal>
         <section className="py-10">
-          <SectionHeading eyebrow="03 · Key Decisions" title="Why it was built this way." />
+          <SectionHeading eyebrow="04 · Key Decisions" title="Why it was built this way." />
           <ul className="space-y-4">
             {project.decisions.map((d: string, i: number) => (
               <li key={d} className="flex gap-4 text-sm leading-7 text-muted-foreground">
@@ -868,7 +876,7 @@ function GenericCaseStudy({ project }: { project: Project }) {
           <Divider />
           <Reveal>
             <section className="py-10">
-              <SectionHeading eyebrow="04 · Screenshots" title="In production." />
+              <SectionHeading eyebrow="05 · Screenshots" title="In production." />
               <div className="grid gap-4 sm:grid-cols-2">
                 {lightboxImages.slice(1).map((img, i) => (
                   <UIImage
@@ -1197,11 +1205,11 @@ function Campus2CareerCaseStudy() {
 
       <Divider />
 
-      {/* 02 System Design */}
+      {/* 03 System Design */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="02 · System Design"
+            eyebrow="03 · System Design"
             title="Hybrid retrieval with multi-model LLM fallback."
           />
           <div className="space-y-4 text-sm leading-7 text-muted-foreground">
@@ -1234,11 +1242,11 @@ function Campus2CareerCaseStudy() {
 
       <Divider />
 
-      {/* 03 Student Portal */}
+      {/* 04 Student Portal */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="03 · Student Portal"
+            eyebrow="04 · Student Portal"
             title="Placement readiness overview and progress tracking."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
@@ -1261,11 +1269,11 @@ function Campus2CareerCaseStudy() {
 
       <Divider />
 
-      {/* 04 4-Year Career Roadmap */}
+      {/* 05 4-Year Career Roadmap */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="03 · 4-Year Career Roadmap"
+            eyebrow="05 · 4-Year Career Roadmap"
             title="Semester-wise preparation planning."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
@@ -1295,11 +1303,11 @@ function Campus2CareerCaseStudy() {
 
       <Divider />
 
-      {/* 04 Resume Analysis */}
+      {/* 06 Resume Analysis */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="04 · Resume Analysis"
+            eyebrow="06 · Resume Analysis"
             title="ATS scoring and skill gap identification."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
@@ -1329,11 +1337,11 @@ function Campus2CareerCaseStudy() {
 
       <Divider />
 
-      {/* 05 Interview Preparation */}
+      {/* 07 Interview Preparation */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="05 · Interview Preparation"
+            eyebrow="07 · Interview Preparation"
             title="Mock interviews and technical practice."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
@@ -1362,11 +1370,11 @@ function Campus2CareerCaseStudy() {
 
       <Divider />
 
-      {/* 06 Admin & Analytics */}
+      {/* 08 Admin & Analytics */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="06 · Admin & Analytics"
+            eyebrow="08 · Admin & Analytics"
             title="Program chair dashboard and batch insights."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
@@ -1506,11 +1514,11 @@ function FinnacleAICaseStudy() {
 
       <Divider />
 
-      {/* 02 System Design */}
+      {/* 03 System Design */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="02 · System Design"
+            eyebrow="03 · System Design"
             title="Live data grounding with Claude 3.5 Sonnet memo generation."
           />
           <div className="space-y-4 text-sm leading-7 text-muted-foreground">
@@ -1544,11 +1552,11 @@ function FinnacleAICaseStudy() {
 
       <Divider />
 
-      {/* 03 Data Pipeline */}
+      {/* 04 Data Pipeline */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="03 · Data Pipeline"
+            eyebrow="04 · Data Pipeline"
             title="Real-time aggregation from yfinance and GNews."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
@@ -1578,11 +1586,11 @@ function FinnacleAICaseStudy() {
 
       <Divider />
 
-      {/* 04 Technical Analysis */}
+      {/* 05 Technical Analysis */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="04 · Technical Analysis"
+            eyebrow="05 · Technical Analysis"
             title="RSI, MACD, and moving averages for each holding."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
@@ -1605,11 +1613,11 @@ function FinnacleAICaseStudy() {
 
       <Divider />
 
-      {/* 05 AWS Infrastructure */}
+      {/* 06 AWS Infrastructure */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="05 · AWS Infrastructure"
+            eyebrow="06 · AWS Infrastructure"
             title="Rapid prototyping with PartyRock, scalable backend with FastAPI."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
@@ -1771,11 +1779,11 @@ function SmartResumeEvaluatorCaseStudy() {
 
       <Divider />
 
-      {/* 02 System Design */}
+      {/* 03 System Design */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="02 · System Design"
+            eyebrow="03 · System Design"
             title="Serverless pipeline with explainable TF-IDF scoring."
           />
           <div className="space-y-4 text-sm leading-7 text-muted-foreground">
@@ -1812,11 +1820,11 @@ function SmartResumeEvaluatorCaseStudy() {
 
       <Divider />
 
-      {/* 03 Resume Parsing */}
+      {/* 04 Resume Parsing */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="03 · Resume Parsing"
+            eyebrow="04 · Resume Parsing"
             title="Layout-aware extraction with AWS Textract."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
@@ -1839,11 +1847,11 @@ function SmartResumeEvaluatorCaseStudy() {
 
       <Divider />
 
-      {/* 04 Skill Gap Analysis */}
+      {/* 05 Skill Gap Analysis */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="04 · Skill Gap Analysis"
+            eyebrow="05 · Skill Gap Analysis"
             title="Identifying missing skills with learning resources."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">
@@ -1874,11 +1882,11 @@ function SmartResumeEvaluatorCaseStudy() {
 
       <Divider />
 
-      {/* 05 AWS Infrastructure */}
+      {/* 06 AWS Infrastructure */}
       <Reveal>
         <section className="py-10">
           <SectionHeading
-            eyebrow="05 · AWS Infrastructure"
+            eyebrow="06 · AWS Infrastructure"
             title="Serverless storage with S3, DynamoDB, and SNS notifications."
           />
           <p className="mb-6 text-sm leading-7 text-muted-foreground">

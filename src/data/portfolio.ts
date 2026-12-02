@@ -1,5 +1,7 @@
 // ─── All project media lives in /public/projects/<slug>/ ─────────────────────
 
+export const SITE_URL = "https://rachitjain.dev";
+
 export type Screenshot = { src: string; caption: string };
 
 export type Project = {
@@ -235,6 +237,7 @@ export const projects: Project[] = [
         caption: "Database schema — student profiles, modules, placements, and interactions",
       },
     ],
+    paper: "/projects/campus2career/Campus2Career_Report_updated_Rachit.pdf",
     repo: "https://github.com/Rachit-Jain-24",
     details: {
       abstract:
@@ -642,6 +645,11 @@ export const experience = [
 ];
 
 export const certifications = [
+  {
+    issuer: "OpenAI",
+    name: "Technical & Consultative Solutions Practitioner",
+    link: "https://oaipartnernetwork.credential.net/a8ada33c-1889-4669-8d1b-47fae99ca9ed",
+  },
   { issuer: "AWS", name: "Cloud Practitioner", link: "#" },
   { issuer: "NMIMS", name: "B.Tech CSE (Data Science) · 2026", link: "#" },
   { issuer: "IEEE", name: "Published Author · 2024 & 2026", link: "https://ieeexplore.ieee.org" },
@@ -679,9 +687,7 @@ export const skills = [
       "scikit-learn",
       "XGBoost",
       "Transformers",
-      "RAG",
       "Fine-tuning",
-      "Embeddings",
       "NLP",
       "Text Classification",
       "Sentiment Analysis",
@@ -756,6 +762,13 @@ export const achievements = [
 ];
 
 export const certificates = [
+  {
+    title: "OpenAI Technical Practitioner",
+    issuer: "OpenAI Partner Network",
+    date: "2026",
+    previewUrl: "/certificates/previews/openai-technical-practitioner.png",
+    pdfUrl: "/certificates/OpenAI-Technical-Practitioner.pdf",
+  },
   {
     title: "AWS Certified Cloud Practitioner Certificate",
     issuer: "Amazon Web Services",
