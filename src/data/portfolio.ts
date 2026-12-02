@@ -601,6 +601,7 @@ export const experience = [
     org: "AIDENAI",
     orgUrl: "https://aidenai.com/",
     logo: "/aidenai-logo.svg",
+    logoInvertDark: true,
     period: "Sep 2026 – Present",
     points: [
       "Joined on September 10, 2026 as an AI Engineer building practical GenAI, LLM, and agentic AI systems.",
@@ -621,6 +622,9 @@ export const experience = [
   {
     role: "Software Developer",
     org: "Mahbubnagar District Administration",
+    orgUrl: "https://www.telangana.gov.in/",
+    logo: "/telangana-logo.png",
+    logoInvertDark: false,
     period: "Feb 2025 – Jun 2025 · Telangana",
     playStoreLink:
       "https://play.google.com/store/apps/details?id=com.mbnrvidhyaeye.hostelsurvey&pcampaignid=web_share",

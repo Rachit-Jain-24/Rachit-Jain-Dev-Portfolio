@@ -413,7 +413,11 @@ function Index() {
                         <img
                           src={e.logo}
                           alt={`${e.org} logo`}
-                          className="h-8 w-auto dark:brightness-0 dark:invert"
+                          className={
+                            e.logoInvertDark
+                              ? "h-8 w-auto dark:brightness-0 dark:invert"
+                              : "h-11 w-auto"
+                          }
                         />
                       </a>
                     )}
