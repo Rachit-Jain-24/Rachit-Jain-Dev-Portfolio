@@ -599,6 +599,8 @@ export const experience = [
   {
     role: "AI Engineer",
     org: "AIDENAI",
+    orgUrl: "https://aidenai.com/",
+    logo: "/aidenai-logo.svg",
     period: "Sep 2026 – Present",
     points: [
       "Joined on September 10, 2026 as an AI Engineer building practical GenAI, LLM, and agentic AI systems.",

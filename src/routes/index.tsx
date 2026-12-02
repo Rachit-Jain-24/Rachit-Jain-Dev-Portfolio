@@ -398,12 +398,41 @@ function Index() {
             {experience.map((e, i) => (
               <Reveal key={e.org} delay={i * 80}>
                 <div className="grid gap-2 py-4 sm:py-6 sm:grid-cols-[160px_1fr] md:grid-cols-[180px_1fr]">
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground sm:text-xs">
-                    {e.period}
+                  <div className="flex flex-col items-start gap-2.5">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground sm:text-xs">
+                      {e.period}
+                    </div>
+                    {e.logo && (
+                      <a
+                        href={e.orgUrl ?? "#"}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        aria-label={`${e.org} website`}
+                        className="inline-flex items-center rounded-md border border-border bg-card px-2.5 py-1.5 transition-colors hover:border-brand"
+                      >
+                        <img
+                          src={e.logo}
+                          alt={`${e.org} logo`}
+                          className="h-8 w-auto dark:brightness-0 dark:invert"
+                        />
+                      </a>
+                    )}
                   </div>
                   <div>
                     <h3 className="font-mono text-sm font-semibold sm:text-base">
-                      {e.role} — <span className="text-muted-foreground">{e.org}</span>
+                      {e.role} —{" "}
+                      {e.orgUrl ? (
+                        <a
+                          href={e.orgUrl}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="text-muted-foreground transition-colors hover:text-brand"
+                        >
+                          {e.org} ↗
+                        </a>
+                      ) : (
+                        <span className="text-muted-foreground">{e.org}</span>
+                      )}
                     </h3>
                     <ul className="mt-2 space-y-1 text-xs text-muted-foreground sm:text-sm">
                       {e.points.map((pt) => (
